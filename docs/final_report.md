@@ -4,7 +4,7 @@
 
 **Course:** Natural Language Processing practical project, 2026  
 **Group:** Group 08  
-**Date:** 2026-12-26
+**Date:** 2026-12-27
 
 ## Group 8 Members
 
@@ -47,7 +47,7 @@ local-only; no online deployment exists.
 | Stage 4 — MLM adaptation | Implemented (one full epoch) | 771 CPU steps, all 6,161 examples once; fixed-mask validation loss 5.321945 → 4.496408 (-15.512%) on all 3 seeds; TensorBoard logged |
 | Stage 4–5 — Custom ABSA heads | Implemented validation prototype (draft labels) | Full fine-tune, 4 epochs / best epoch 2; validation aspect macro F1 0.3331 (default) / 0.4014 (tuned), gold-conditioned sentiment macro F1 0.7395, end-to-end pair macro F1 0.2020 / 0.2292; frozen test unused during TASK 012 |
 | Stage 5 — Final evaluation | Implemented (TASK 015; not native gold) | Frozen 463 test: draft-label aspect micro/macro F1 0.4064/0.2898, gold-conditioned sentiment macro F1 0.7432, pair micro/macro F1 0.3405/0.2035 (default); 54 verified audited rows: 0.3111/0.2740, 0.6547, 0.2333/0.1870; confusion matrices, baselines, language breakdowns, error analysis |
-| Stage 6 — Deployment | Implemented local prototype (TASK 015) | Local Gradio 6.34.0 demo: raw/normalized text, tokenizer pieces/IDs, aspect/sentiment predictions/probabilities, caveats, truncation/error handling; smoke passed; optional FastAPI/online deployment not implemented |
+| Stage 6 — Deployment | Implemented local prototype (TASK 015) | Local Gradio 6.34.0 demo: raw/normalized text, tokenizer pieces/IDs, aspect/sentiment predictions/probabilities, concise research-prototype notice, truncation/error handling; smoke passed; optional FastAPI/online deployment not implemented |
 
 Detailed stage reports are in `docs/research/01_data_sources.md` through
 `docs/research/14_gradio_demo.md`, and annotation documentation is in
@@ -1026,10 +1026,10 @@ native-speaker gold.
 
 - `scripts/t015_gradio_app.py` loads the local TASK 012 checkpoint and shows raw
   and normalized text, tokenizer pieces/IDs, default/tuned predicted aspects and
-  sentiments, all probabilities, truncation and error notices, and draft/audit
-  caveats. `serve` defaults to `http://127.0.0.1:7860`; inference requires no
-  external API. `gradio==6.34.0` is pinned and `tomlkit` was forced from 0.15.3
-  to 0.14.0 by Gradio's dependency constraint.
+  sentiments, all probabilities, truncation/error notices, and a concise
+  research-prototype notice. `serve` defaults to `http://127.0.0.1:7860`;
+  inference requires no external API. `gradio==6.34.0` is pinned and `tomlkit`
+  was forced from 0.15.3 to 0.14.0 by Gradio's dependency constraint.
 - Smoke test passed: deterministic fixed Amharic/Oromo/mixed examples, local
   Gradio API roundtrip, tokenizer output, empty/whitespace input, exception
   handling, and long-input truncation (2,559 chars / 722 untruncated tokens →
@@ -1245,7 +1245,7 @@ regenerated `requirements.lock`; Gradio's `<0.15.0` constraint forced
 ```
 .
 ├── AGENTS.md                 project context and working rules
-├── TASK.md                   current task (TASK 015 completed, awaiting review)
+├── TASK.md                   current task (TASK 015 completed and committed)
 ├── PROGRESS.md               completed-task log, decisions, and limitations
 ├── README.md                 project front page and quick start
 ├── configs/                  tracked TOML configs (external, split, tokenizer, resize, MLM, ABSA heads, test audit, final eval/demo)
@@ -1258,8 +1258,9 @@ regenerated `requirements.lock`; Gradio's `<0.15.0` constraint forced
 ├── docs/
 │   ├── final_report.md       this end-to-end documentation
 │   ├── research/             stage research reports 01–14
-│   └── annotation/           annotation guidelines, audit, test-audit protocol
-├── models/                   local gitignored checkpoints (resized, MLM-adapted, ABSA heads)
+│   ├── annotation/           annotation guidelines, audit, test-audit protocol
+│   └── presentation/         Group 08 speaker notes and project overview handout
+├── models/                   tracked model cards; resized/MLM/ABSA checkpoints gitignored
 ├── runs/                     local gitignored TensorBoard events, masks, manifests, predictions, reports, and smoke tests
 ├── tokenizer/                tokenizer audit, candidates, extension metadata/artifacts
 └── scripts/                  collection, cleaning, annotation, audit, split, tokenizer, resize, MLM, ABSA, evaluation, and Gradio scripts
@@ -1284,6 +1285,9 @@ regenerated `requirements.lock`; Gradio's `<0.15.0` constraint forced
 - `docs/annotation/guidelines.md` — ABSA label definitions and rules
 - `docs/annotation/annotation_report.md` — draft label statistics and QA audit
 - `docs/annotation/test_audit_protocol.md` — TASK 013 solo-review workflow and edge-case rules
+- `docs/presentation/Group08_ABSA_Presentation.md` — Group 08 slide-by-slide speaker notes
+- `docs/presentation/Group08_ABSA_Project_Overview.docx` — standalone project overview handout
+- `models/README.md` and `models/*/README.md` — collection and per-checkpoint model cards
 
 ### Dataset attribution and licenses
 
@@ -1300,7 +1304,9 @@ Raw external payloads and the derived external corpus are gitignored and can
 be regenerated with the pinned fetch script. The resized, MLM-adapted, and
 ABSA-head model checkpoints and `runs/` artifacts are also gitignored because
 they are large; they are regenerated with the pinned resize, MLM, ABSA, and TASK 015
-evaluation/demo scripts. TASK 015 test artifacts are also local/gitignored and
+evaluation/demo scripts. Model cards in `models/README.md` and
+`models/*/README.md` are tracked and document checkpoint roles, hashes, usage,
+and limitations. TASK 015 test artifacts are also local/gitignored and
 can be reproduced with `scripts/t015_final_eval.py` and `t015_gradio_app.py`. Play raw data remains in the repository as immutable source-of-truth
 evidence, with
 checksums.
@@ -1309,8 +1315,8 @@ checksums.
 
 ## 10. Conclusion
 
-At this point, Group 08 has built a reproducible Phase 1 foundation for
-Amharic/Afaan Oromoo ABSA:
+At this point, Group 08 has built a reproducible end-to-end ABSA research
+prototype for Amharic and Afaan Oromoo:
 
 - **58,659** authentic Play Store reviews from **41** Ethiopian apps;
 - **35,734** cleaned Play reviews, including **3,087** in-target reviews;
@@ -1345,8 +1351,9 @@ Amharic/Afaan Oromoo ABSA:
   baselines, per-language/aspect breakdowns, and error analysis;
 - a **local Gradio 6.34.0 demonstration** (`scripts/t015_gradio_app.py`) showing
   raw/normalized text, tokenizer pieces/IDs, default/tuned predictions,
-  probabilities, truncation/error handling, and limitations; the smoke test
-  passed deterministic fixed-example and local API-roundtrip checks.
+  probabilities, truncation/error handling, and a concise research-prototype
+  notice; the smoke test passed deterministic fixed-example and local
+  API-roundtrip checks.
 
 The remaining work requires separate approval: native-speaker/taxonomy label
 verification and gold-set construction (starting with `product_quality` and
