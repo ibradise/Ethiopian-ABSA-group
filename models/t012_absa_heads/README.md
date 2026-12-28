@@ -18,7 +18,7 @@ library_name: pytorch
 
 # Ethiopian ABSA Custom Aspect and Sentiment Heads (TASK 012)
 
-Final selected ABSA checkpoint for Group 08: a fully fine-tuned AfriBERTa
+Final selected ABSA checkpoint: a fully fine-tuned AfriBERTa
 encoder with custom PyTorch aspect and per-aspect sentiment heads for Amharic,
 Afaan Oromoo, and mixed-language customer reviews of Ethiopian mobile-banking
 and e-commerce platforms.

@@ -16,8 +16,8 @@ library_name: transformers
 
 # AfriBERTa MLM-Adapted Encoder (TASK 011, full-pool one-epoch run)
 
-Selected masked-language-modeling (MLM) checkpoint for the Group 08 Ethiopian
-ABSA project. It continues MLM adaptation from
+Selected masked-language-modeling (MLM) checkpoint for the Ethiopian ABSA
+project. It continues MLM adaptation from
 `afriberta_extended_resized/` for one full pass over the 6,161-text training
 pool and is the encoder source for the final `t012_absa_heads/` ABSA model.
 

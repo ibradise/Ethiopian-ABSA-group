@@ -15,12 +15,11 @@ base_model: castorini/afriberta_large
 library_name: pytorch
 ---
 
-# Ethiopian ABSA Model Collection — Group 08
+# Ethiopian ABSA Model Collection
 
 Aspect-Based Sentiment Analysis (ABSA) model collection for **Amharic** and
 **Afaan Oromoo** customer reviews of Ethiopian mobile-banking applications
-(Telebirr, Commercial Bank of Ethiopia/CBE) and e-commerce platforms. This is
-the final course-project model collection from Group 08 (2026).
+(Telebirr, Commercial Bank of Ethiopia/CBE) and e-commerce platforms.
 
 The selected inference path is `t012_absa_heads/`, which is built on the
 selected MLM-adapted encoder in `afriberta_mlm_adapted/`. The collection also
@@ -108,7 +107,7 @@ banking, financial, or moderation system.
 **Intended for:**
 
 - Research and teaching demonstrations of ABSA for Amharic/Afaan Oromoo.
-- Reproducing the Group 08 data-to-model pipeline and frozen-test evaluation.
+- Reproducing the data-to-model pipeline and frozen-test evaluation.
 - Local exploratory analysis through the project's Gradio demo.
 
 **Not intended for:**
@@ -136,7 +135,7 @@ banking, financial, or moderation system.
 ## Repository layout and download
 
 This collection is arranged to be published as a single Hugging Face model
-repository (for example `<hf-user>/ethiopian-absa-models`) that preserves the
+repository (for example `ibradise/ethiopian-absa-models`) that preserves the
 subfolders:
 
 ```text
@@ -153,7 +152,7 @@ co-located with their checkpoints. After publication, download the collection
 with the Hugging Face CLI:
 
 ```bash
-hf download <hf-user>/ethiopian-absa-models \
+hf download ibradise/ethiopian-absa-models \
   --repo-type model \
   --local-dir models
 ```
@@ -184,4 +183,4 @@ benchmark data are **not** redistributed in these model folders; they remain
 subject to their original source terms documented in the project report.
 
 For reuse, cite the upstream AfriBERTa model card and describe these weights as
-the Group 08 Ethiopian ABSA course prototype.
+the Ethiopian ABSA project prototype.
